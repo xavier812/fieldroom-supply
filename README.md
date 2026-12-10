@@ -1,8 +1,17 @@
-# Store support agent
+# Fieldroom Supply
 
 ## Fieldroom Supply storefront and inbox
 
-Run `node outputs/shop.mjs` from the workspace root with Node.js 24 and Ollama running locally. Open the [storefront](http://127.0.0.1:4173/) or the [staff inbox](http://127.0.0.1:4173/inbox). The staff sign-in key is in `work/shop-data/staff-key.txt` and is generated on first launch. Keep that file private.
+Install Node.js 24 and [Ollama](https://ollama.com/download), then run these commands from the parent directory where you want the checkout. Start Ollama before running the server.
+
+```powershell
+git clone https://github.com/xavier812/fieldroom-supply.git
+cd fieldroom-supply
+ollama pull qwen2.5:1.5b
+node outputs/shop.mjs
+```
+
+Open the [storefront](http://127.0.0.1:4173/) or the [staff inbox](http://127.0.0.1:4173/inbox). The staff sign-in key is in `work/shop-data/staff-key.txt` and is generated on first launch. Keep that file private.
 
 The catalog and sample policies are in `shop-data.json`. The storefront uses a browser cookie to recognize returning customers. Try the payment and tracking demo in this order.
 
@@ -10,7 +19,7 @@ The catalog and sample policies are in `shop-data.json`. The storefront uses a b
 2. Open the staff inbox and use **Carrier simulator** to publish carrier scans for that order. The storefront shows the simulated tracking number and scan history after refreshing orders. The agent reads the latest scan immediately when you ask about that order.
 3. Ask about a duplicate charge or a product detail the catalog does not cover. The agent creates a ticket in the staff inbox. Reply there and refresh orders and replies in the storefront to see the response.
 
-The app binds to loopback. It uses a local payment simulator and a local carrier simulator. Checkout requires no card information. Data persists in `work/shop-data/shop.sqlite`. Set `SHOP_DATA_DIR` to change the data directory. If Ollama stopped, run `./work/start-ollama.ps1` from the workspace root.
+The app binds to loopback. It uses a local payment simulator and a local carrier simulator. Checkout requires no card information. Data persists in `work/shop-data/shop.sqlite`. Set `SHOP_DATA_DIR` to change the data directory. If Ollama stops, start the Ollama app again or run `ollama serve` in a separate terminal.
 
 ### Evaluate and operate the agent
 
@@ -59,7 +68,7 @@ The CLI uses a fixed demo identity and synthetic data. Edit `demo-status.json` b
 The Windows workspace demo was verified with a standalone Ollama server on `127.0.0.1:11434`. If that server has stopped, run `./work/start-ollama.ps1` from the workspace root to restart it using the downloaded runtime and model.
 
 ## Connect your store
-  
+
 1. From your authenticated storefront backend, import `answer` from `agent.mjs`. Pass `{ question, orderId, customerId, store }`. Get `customerId` from the authenticated session. Load the applicable order row from your order table or service using that identity and the requested order ID. The shapes for `store.orders` and `store.knowledge` are in `store.json`. Each knowledge record should answer one topic with approved customer-facing wording. Optional `keywords` restrict when a record is offered to the model. Use common words and phrases customers use for the topic.
 2. Set `STATUS_API_URL` to the HTTPS shipment resource base URL and optionally set `STATUS_API_TOKEN`. Each status question makes a fresh GET to the base URL plus the URL-encoded shipment ID. The response needs `state` and `updatedAt`. Supported states are `pending`, `label_created`, `in_transit`, `out_for_delivery`, and `delivered`. Provide a custom `status(shipmentId)` adapter for a different carrier contract.
 3. Set up your team to process the private ticket directory, or pass a `queue(ticket)` callback that creates a ticket in your help desk and resolves only after the write succeeds. Tickets include the customer question and may contain personal information. A customer receives a queue reference after a successful write.
