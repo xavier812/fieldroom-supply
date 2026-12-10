@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fieldroom Supply is a demo storefront with a local Ollama support agent.">
+  <title>Fieldroom Supply</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101512;color:#eff2eb}
+    body{margin:0;display:grid;place-items:center;min-height:100vh;padding:1.25rem}
+    main{max-width:48rem;width:100%;border:1px solid #4a5c4d;border-radius:1.4rem;padding:clamp(1.5rem,6vw,4.5rem);background:linear-gradient(135deg,#18241c,#273b2e)}
+    h1{font-size:clamp(2.25rem,8vw,4rem);line-height:1.04;letter-spacing:-.05em;margin:0}
+    p{max-width:38rem;color:#cbd9cd}
+    nav{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}
+    a{color:#eff2eb;text-underline-offset:.2em;padding:.45rem .75rem}
+    .primary{background:#bbeb9e;color:#152115;border-radius:999px;font-weight:700;text-decoration:none}
+    :focus-visible{outline:2px solid #bbeb9e;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fieldroom Supply</h1>
+    <p>Explore a demo storefront with simulated payments and carrier tracking, and a support agent that runs locally on Ollama.</p>
+    <nav aria-label="Project links">
+      <a class="primary" href="https://infants-adjustments-knives-tions.trycloudflare.com/">Open live demo</a>
+      <a href="https://github.com/xavier812/fieldroom-supply">Source code</a>
+      <a href="https://github.com/xavier812/fieldroom-supply/blob/main/Fieldroom_Supply_Runbook.pdf">Runbook</a>
+    </nav>
+    <p>The interactive demo is served from a local PC and is available while the host and tunnel are running.</p>
+  </main>
+</body>
+</html>
