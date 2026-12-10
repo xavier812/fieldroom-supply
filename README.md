@@ -1,5 +1,7 @@
 # Fieldroom Supply
 
+[Project page and live demo](https://xavier812.github.io/fieldroom-supply/)
+
 ## Fieldroom Supply storefront and inbox
 
 Install Node.js 24 and [Ollama](https://ollama.com/download), then run these commands from the parent directory where you want the checkout. Start Ollama before running the server.
