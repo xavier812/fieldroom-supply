@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: #eff2eb;
+  background: #101512;
+  --muted: #bcc7bd;
+  --line: #36443a;
+  --accent: #bbeb9e;
+  --surface: #19221d;
+}
+
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: inherit }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem max(1.25rem, calc((100% - 76rem) / 2));
+  border-bottom: 1px solid #29352d;
+  background: #121915;
+}
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .9rem }
+nav a, .brand { text-decoration: none }
+nav a { color: var(--muted); padding: .3rem 0 }
+nav a:hover { color: var(--accent) }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 750; white-space: nowrap }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: .55rem;
+  color: #172017;
+  background: var(--accent);
+}
+
+main { margin: auto; max-width: 80rem; padding: 1.5rem 2rem 4rem }
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  min-height: 32rem;
+  padding: clamp(1.6rem, 5vw, 4.5rem);
+  border: 1px solid #4a5c4d;
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(100deg, #101a13ed 3%, #15251bc9 45%, #14221e54 100%),
+    url("/fieldroom-hero.webp") center / cover,
+    #26392e;
+}
+.hero-intro p { max-width: 26rem; color: #dfebe1; margin: 1.1rem 0 1.7rem }
+h1, h2, h3 { line-height: 1.09; letter-spacing: -.035em }
+h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); margin: 0; font-weight: 730 }
+.hero h1 em { display: block; color: var(--accent); font: inherit }
+h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin: 0 0 1rem }
+h3 { font-size: 1.32rem; margin: .28rem 0 }
+section { margin-top: 2rem; scroll-margin-top: 1rem; min-width: 0 }
+.primary-link, button {
+  display: inline-block;
+  padding: .6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #152115;
+  background: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+.primary-link:hover, button:hover:not(:disabled) { filter: brightness(1.1) }
+.hero .support-composer {
+  margin: 0;
+  background: #131e18ef;
+  box-shadow: 0 16px 40px #0005;
+  border-color: #566758;
+}
+.support-composer h2 { font-size: 1.6rem }
+.support-composer label { color: #dfe7dd }
+.support-composer textarea { min-height: 5.5rem }
+.suggestions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .95rem }
+.suggestions button { font-size: .78rem; padding: .3rem .55rem }
+.demo-note { font-size: .82rem }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.card, .panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface) }
+.card { display: flex; flex-direction: column; min-width: 0; min-height: 13rem }
+.card p { color: var(--muted) }
+.card button { margin-top: auto; align-self: start }
+.product-name { display: flex; justify-content: space-between; align-items: start; gap: .5rem }
+.category { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.price { font-weight: 750; white-space: nowrap }
+.sage { background: linear-gradient(140deg, #263e30, var(--surface) 82%) }
+.sand { background: linear-gradient(140deg, #373528, var(--surface) 82%) }
+.clay { background: linear-gradient(140deg, #3c2f29, var(--surface) 82%) }
+.stack { display: grid; gap: .65rem }
+.record { padding: .75rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.record p { margin: .35rem 0 }
+.record:last-child { border-bottom: 0 }
+.muted { color: var(--muted) }
+.status { margin: .65rem 0 0; overflow-wrap: anywhere; color: var(--accent) }
+.status:empty { display: none }
+label { display: block; font-weight: 600; margin: .55rem 0 .25rem }
+button, input, textarea, select { font-family: inherit; font-size: inherit }
+button { cursor: pointer }
+button.secondary { background: #1d2b21; border-color: #536957; color: #e7f5e6 }
+button:disabled { opacity: .52; cursor: default }
+input, textarea, select {
+  display: block;
+  width: 100%;
+  margin-top: .2rem;
+  padding: .65rem;
+  border: 1px solid #5b6c5e;
+  border-radius: .55rem;
+  background: #101913;
+  color: #eff2eb;
+}
+textarea { resize: vertical }
+form button { margin-top: .65rem }
+:focus-visible { outline: .18rem solid var(--accent); outline-offset: .18rem }
+summary { cursor: pointer }
+
+@media(max-width: 860px) {
+  .hero { grid-template-columns: 1fr; background-position: center, 60% center, center }
+  .hero-intro { max-width: 29rem }
+}
+@media(max-width: 640px) {
+  .grid, .columns { grid-template-columns: 1fr }
+  main { padding: 1rem 1rem 3rem }
+  header { align-items: start; flex-direction: column; gap: .55rem }
+  .hero { padding: 1.25rem; gap: 1.3rem }
+  .hero .support-composer { padding: 1rem }
+  .card { min-height: auto }
+}

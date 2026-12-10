@@ -1,0 +1,11 @@
+{
+  "products": [
+    {"id":"bottle","name":"Trail Bottle","category":"Hydration","price":2800,"description":"750 mL stainless steel bottle with a screw-top lid. Hand-wash the bottle and lid.","keywords":["bottle","750","dishwasher"],"theme":"sage"},
+    {"id":"tote","name":"Day Tote","category":"Carry","price":2200,"description":"Cotton canvas tote with an interior pocket and 14 L capacity. Spot-clean with cold water.","keywords":["tote","canvas","pocket"],"theme":"sand"},
+    {"id":"mug","name":"Camp Mug","category":"Drinkware","price":1800,"description":"350 mL enamel-coated steel mug. Hand-wash and keep it out of the microwave.","keywords":["mug","enamel","microwave"],"theme":"clay"}
+  ],
+  "policies": [
+    {"id":"returns","topic":"Return window, eligibility and return policy","keywords":["return","returns","send back"],"answer":"Unused items can be returned within 30 days of delivery. Contact support to start a return."},
+    {"id":"shipping","topic":"Standard shipping time and delivery policy","keywords":["shipping","delivery time"],"answer":"Standard shipping usually takes 3–5 business days after dispatch."}
+  ]
+}

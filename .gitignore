@@ -1,0 +1,7 @@
+work/
+support-queue/
+node_modules/
+.env*
+*.sqlite*
+staff-key.txt
+*.log

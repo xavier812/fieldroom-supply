@@ -1,0 +1,38 @@
+{
+  "knowledge": [
+    {
+      "id": "returns",
+      "keywords": ["return", "returns", "send back"],
+      "topic": "return window, return policy",
+      "answer": "Unused items can be returned within 30 days of delivery."
+    },
+    {
+      "id": "shipping",
+      "keywords": ["standard shipping", "delivery time", "shipping time"],
+      "topic": "standard shipping time",
+      "answer": "Standard shipping usually takes 3–5 business days after dispatch."
+    },
+    {
+      "id": "trail-bottle",
+      "keywords": ["hold", "holds", "capacity", "material", "made of", "milliliters", "volume"],
+      "topic": "Trail Bottle capacity (How much does it hold? How many milliliters?) or what material it is made of",
+      "answer": "The Trail Bottle holds 750 mL and is made from stainless steel."
+    },
+    {
+      "id": "trail-bottle-care",
+      "keywords": ["dishwasher", "wash", "clean", "cleaning", "care"],
+      "topic": "Trail Bottle cleaning (Can I put it in the dishwasher? How do I wash it?)",
+      "answer": "Hand-wash the Trail Bottle and its lid."
+    }
+  ],
+  "orders": [
+    {
+      "id": "DEMO-1001",
+      "customerId": "demo-customer",
+      "items": [
+        "Trail Bottle"
+      ],
+      "shipmentId": "demo-shipment"
+    }
+  ]
+}
